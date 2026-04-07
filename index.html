@@ -1,0 +1,102 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <title>Ogilvy - Digital Curator</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-container": "#f1fff3",
+              "surface-tint": "#c00015",
+              "surface-container-highest": "#e2e2e2",
+              tertiary: "#006945",
+              "on-error-container": "#93000a",
+              "on-surface": "#1a1c1c",
+              "secondary-fixed": "#e4e2e2",
+              "on-primary-container": "#fff9f8",
+              "inverse-primary": "#ffb4ac",
+              "surface-container-low": "#f3f3f3",
+              "on-tertiary": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed-variant": "#93000d",
+              "on-primary-fixed": "#410002",
+              "on-tertiary-fixed": "#002113",
+              "inverse-surface": "#2f3131",
+              "on-tertiary-fixed-variant": "#005235",
+              "surface-bright": "#f9f9f9",
+              "primary-container": "#e31b23",
+              "on-secondary-container": "#646464",
+              "on-secondary-fixed": "#1b1c1c",
+              "surface-dim": "#dadada",
+              "tertiary-fixed-dim": "#7fd8aa",
+              "surface-variant": "#e2e2e2",
+              secondary: "#5e5e5e",
+              "surface-container": "#eeeeee",
+              "secondary-fixed-dim": "#c8c6c6",
+              "on-surface-variant": "#5d3f3c",
+              "inverse-on-surface": "#f1f1f1",
+              error: "#ba1a1a",
+              "on-primary": "#ffffff",
+              "tertiary-container": "#24835b",
+              background: "#f9f9f9",
+              surface: "#f9f9f9",
+              "on-background": "#1a1c1c",
+              "outline-variant": "#e7bdb8",
+              "on-error": "#ffffff",
+              "on-secondary": "#ffffff",
+              outline: "#926e6b",
+              "surface-container-high": "#e8e8e8",
+              "primary-fixed": "#ffdad6",
+              "primary-fixed-dim": "#ffb4ac",
+              "secondary-container": "#e4e2e2",
+              primary: "#b90014",
+              "tertiary-fixed": "#9bf5c5",
+              "on-secondary-fixed-variant": "#474747",
+            },
+            fontFamily: {
+              headline: ["Inter"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .glass-nav {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .editorial-gradient {
+        background: linear-gradient(135deg, #b90014 0%, #e31b23 100%);
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface min-h-screen">
+    <div id="router-view" class="w-full min-h-screen relative"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
