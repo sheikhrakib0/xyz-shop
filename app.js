@@ -108,8 +108,8 @@ const RECHARGE_TEMPLATE = `
         </button>
       </div>
     </div>`;
-    
-    const HOME_TEMPLATE = `
+
+const HOME_TEMPLATE = `
     <nav class="w-full top-0 sticky z-50 bg-[#f9f9f9] dark:bg-[#1a1c1c]">
       <div class="flex justify-between items-center px-6 py-4 w-full">
         <div class="flex items-center gap-2">
@@ -793,277 +793,493 @@ const ORDER_DETAILS_TEMPLATE = `
     </div>
 `;
 
+const WITHDRAW_TEMPLATE = `
+<header class="w-full top-0 sticky z-50 bg-[#f9f9f9] dark:bg-neutral-900 border-b border-surface-container-high">
+<div class="flex items-center px-4 py-3 w-full justify-between">
+<div class="flex items-center gap-3">
+<button id="withdraw-back-btn" class="material-symbols-outlined text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors rounded-full p-1 active:scale-95 duration-150">arrow_back</button>
+<h1 class="font-['Inter'] font-semibold text-lg tracking-tight text-on-surface">Withdraw</h1>
+</div>
+<div class="font-bold text-[#b90014]">OGILVY</div>
+</div>
+</header>
+<main class="max-w-md mx-auto px-4 pt-6">
+<!-- Balance Card - Editorial Depth -->
+<section class="mb-8 p-6 bg-gradient-to-br from-primary to-primary-container rounded-xl text-on-primary shadow-xl relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-xs font-label uppercase tracking-widest opacity-80 mb-1">Available Balance</p>
+<h2 id="withdraw-balance" class="text-4xl font-headline font-extrabold tracking-tighter mb-4">$0.00</h2>
+<div class="flex items-center gap-2 text-xs bg-white/20 w-fit px-3 py-1 rounded-full backdrop-blur-md">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+<span>Verified Account</span>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -right-12 -bottom-12 w-48 h-48 bg-white/10 rounded-full blur-3xl"></div>
+</section>
+<!-- Withdrawal Form -->
+<div class="space-y-6">
+<!-- Crypto Network -->
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-wider text-secondary ml-1">Crypto Network</label>
+<div class="relative">
+<select class="w-full h-14 pl-4 pr-10 appearance-none bg-surface-container-lowest border-none rounded-xl text-on-surface font-medium focus:ring-2 focus:ring-primary shadow-sm">
+<option value="trc20">TRC20 (Tron Network)</option>
+<option value="bnb">BNB (Binance Smart Chain)</option>
+<option value="erc20">ERC20 (Ethereum Network)</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-secondary">expand_more</span>
+</div>
+</div>
+<!-- Wallet Address -->
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-wider text-secondary ml-1">Wallet Address</label>
+<div class="flex h-14 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden focus-within:ring-2 focus-within:ring-primary transition-all">
+<div class="flex items-center pl-4 pr-2 text-secondary">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface font-medium placeholder:text-neutral-400" placeholder="Paste address here" type="text"/>
+</div>
+</div>
+<!-- Amount Input -->
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-wider text-secondary ml-1">Withdraw Amount</label>
+<div class="flex h-14 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden focus-within:ring-2 focus-within:ring-primary transition-all">
+<div class="flex items-center pl-4 pr-2 text-secondary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface font-medium placeholder:text-neutral-400" placeholder="Min. $10" type="number"/>
+<button class="px-4 text-primary font-bold text-xs uppercase tracking-tighter hover:bg-surface-container transition-colors">Max</button>
+</div>
+<div class="flex justify-between px-1">
+<span class="text-[10px] text-secondary">Service fee: 2%</span>
+<span class="text-[10px] text-secondary">Est. arrival: 5-15 mins</span>
+</div>
+</div>
+<!-- Payment Password -->
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-wider text-secondary ml-1">Payment Password</label>
+<div class="flex h-14 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden focus-within:ring-2 focus-within:ring-primary transition-all">
+<div class="flex items-center pl-4 pr-2 text-secondary">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface font-medium placeholder:text-neutral-400" placeholder="6-digit security pin" type="password"/>
+<button class="px-4 text-secondary">
+<span class="material-symbols-outlined">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Warning Info -->
+<div class="bg-surface-container-low p-4 rounded-xl border-l-4 border-primary/40 flex gap-3">
+<span class="material-symbols-outlined text-primary text-xl">info</span>
+<p class="text-[11px] leading-relaxed text-secondary">Please ensure the recipient address supports the chosen network. Funds lost due to incorrect network selection or address cannot be recovered.</p>
+</div>
+<!-- Submit Button -->
+<div class="pt-4">
+<button id="withdraw-submit-btn" class="w-full h-14 bg-gradient-to-r from-primary to-primary-container text-white font-bold text-lg rounded-xl shadow-[0_8px_20px_rgba(185,0,20,0.25)] hover:shadow-[0_12px_24px_rgba(185,0,20,0.3)] active:scale-95 transition-all duration-200">Submit Withdrawal</button>
+</div>
+</div>
+<!-- Recent Activity Header -->
+<div class="mt-12 mb-4 flex justify-between items-end">
+<h3 class="font-headline font-bold text-xl tracking-tight">Recent Activity</h3>
+<button class="text-xs font-bold text-primary uppercase tracking-wider">View All</button>
+</div>
+<!-- Activity Cards (Bento-style items) -->
+<div class="grid grid-cols-1 gap-3">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between border-b-0">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">call_received</span>
+</div>
+<div>
+<p class="font-bold text-sm">USDT Withdrawal</p>
+<p class="text-[10px] text-secondary">Oct 24, 2023 • 14:22</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-sm text-on-surface">-$1,200.00</p>
+<p class="text-[10px] text-tertiary font-bold">Success</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">pending</span>
+</div>
+<div>
+<p class="font-bold text-sm">USDT Withdrawal</p>
+<p class="text-[10px] text-secondary">Oct 22, 2023 • 09:15</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-bold text-sm text-on-surface">-$500.00</p>
+<p class="text-[10px] text-amber-600 font-bold">Processing</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Success Modal -->
+<div class="fixed inset-0 z-[100] hidden" id="success-modal">
+<div class="absolute inset-0 bg-on-surface/40 backdrop-blur-md"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] max-w-sm bg-surface-container-lowest rounded-2xl p-8 text-center shadow-2xl">
+<div class="w-20 h-20 bg-tertiary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="material-symbols-outlined text-tertiary text-5xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="text-2xl font-headline font-extrabold text-on-surface mb-2 leading-tight">Withdrawal Request Successful</h3>
+<p class="text-secondary text-sm leading-relaxed mb-8">Your request has been submitted and is being processed. You will be redirected to your dashboard shortly.</p>
+<button id="modal-redirect-btn" class="w-full h-14 bg-on-surface text-surface rounded-xl font-bold text-base hover:opacity-90 active:scale-95 transition-all">Redirecting to Mine page...</button>
+</div>
+</div>
+`;
+
 const pages = {
-    "login": LOGIN_TEMPLATE,
-    "signup": SIGNUP_TEMPLATE,
-    "recharge": RECHARGE_TEMPLATE,
-    "home": HOME_TEMPLATE,
-    "grab_orders": GRAB_ORDERS_TEMPLATE,
-    "mine": MINE_TEMPLATE,
-    "team": TEAM_TEMPLATE,
-    "record": RECORD_TEMPLATE,
-    "order_details": ORDER_DETAILS_TEMPLATE
+  login: LOGIN_TEMPLATE,
+  signup: SIGNUP_TEMPLATE,
+  recharge: RECHARGE_TEMPLATE,
+  home: HOME_TEMPLATE,
+  grab_orders: GRAB_ORDERS_TEMPLATE,
+  withdraw: WITHDRAW_TEMPLATE,
+  mine: MINE_TEMPLATE,
+  team: TEAM_TEMPLATE,
+  record: RECORD_TEMPLATE,
+  order_details: ORDER_DETAILS_TEMPLATE,
 };
 
 const bottomNavTemplate = (currentRoute) => {
-    const navItems = [
-        { route: 'home', icon: 'home', label: 'Home' },
-        { route: 'grab_orders', icon: 'shopping_bag', label: 'Grab orders' },
-        { route: 'record', icon: 'history', label: 'Record' },
-        { route: 'team', icon: 'group', label: 'Team' },
-        { route: 'mine', icon: 'person', label: 'Mine' }
-    ];
+  const navItems = [
+    { route: "home", icon: "home", label: "Home" },
+    { route: "grab_orders", icon: "shopping_bag", label: "Grab orders" },
+    { route: "record", icon: "history", label: "Record" },
+    { route: "team", icon: "group", label: "Team" },
+    { route: "mine", icon: "person", label: "Mine" },
+  ];
 
-    return `
+  return `
     <nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-white/90 dark:bg-neutral-900/90 backdrop-blur-xl z-50 rounded-t-3xl shadow-[0_-4px_24px_rgba(26,28,28,0.06)] border-none">
-        ${navItems.map(item => {
-            const isActive = currentRoute === item.route || (currentRoute === 'order_details' && item.route === 'grab_orders');
-            const activeColor = isActive ? 'text-[#b90014] dark:text-[#e31b23] font-bold scale-110' : 'text-neutral-500 dark:text-neutral-400 hover:text-[#b90014]';
-            const fillStyle = isActive ? 'style="font-variation-settings: \'FILL\' 1"' : '';
+        ${navItems
+          .map((item) => {
+            const isActive =
+              currentRoute === item.route ||
+              (currentRoute === "order_details" &&
+                item.route === "grab_orders");
+            const activeColor = isActive
+              ? "text-[#b90014] dark:text-[#e31b23] font-bold scale-110"
+              : "text-neutral-500 dark:text-neutral-400 hover:text-[#b90014]";
+            const fillStyle = isActive
+              ? "style=\"font-variation-settings: 'FILL' 1\""
+              : "";
             return `
             <a href="#${item.route}" onclick="window.scrollTo(0,0)" class="flex flex-col items-center justify-center transition-all ${activeColor}">
                 <span class="material-symbols-outlined text-[24px]" ${fillStyle}>${item.icon}</span>
                 <span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">${item.label}</span>
             </a>
             `;
-        }).join('')}
+          })
+          .join("")}
     </nav>
     `;
 };
 
 function navigate(route) {
-    if (!pages[route]) route = 'login';
-    let htmlContent = pages[route];
-    
-    // Initialize global state if needed
-    if (!window.appState) {
-        window.appState = { balance: 100.00, todayComm: 0.0, totalComm:0.0, orderNum: 0, perOrder: 0.0 };
-    }
-    
-    // Render bottom navigation conditionally
-    const hideNavRoutes = ['login', 'signup', 'recharge'];
-    if (!hideNavRoutes.includes(route)) {
-        htmlContent += bottomNavTemplate(route);
-    }
+  if (!pages[route]) route = "login";
+  let htmlContent = pages[route];
 
-    document.getElementById('router-view').innerHTML = htmlContent;
-    window.location.hash = route;
-    
-    // Resume dashboard values if navigating to order_details, mine, or team
-    if (route === 'order_details' || route === 'mine' || route === 'team') {
-            const todayCommEl = document.getElementById('dashboard-today-comm');
-            const perOrderEl = document.getElementById('dashboard-comm-per-order');
-            const orderNumEl = document.getElementById('dashboard-order-num');
-            const totalRetEl = document.getElementById('dashboard-balance');
-            
-            // For Mine and Team pages
-            const mineBalanceEl = document.getElementById('mine-balance');
-            const mineTodComm = document.getElementById('mine-today-comm');
-            const mineTotalComm = document.getElementById('mine-total-comm');
-            const teamBalanceEl = document.getElementById('team-balance');
-            const teamCommEl = document.getElementById('team-comm');
+  // Initialize global state if needed
+  if (!window.appState) {
+    window.appState = {
+      balance: 100.0,
+      todayComm: 0.0,
+      totalComm: 0.0,
+      orderNum: 0,
+      perOrder: 0.0,
+    };
+  }
 
-            if (todayCommEl) todayCommEl.innerText = `$${window.appState.todayComm.toFixed(2)}`;
-            if (perOrderEl) perOrderEl.innerText = `$${window.appState.perOrder.toFixed(2)}`;
-            if (orderNumEl) orderNumEl.innerText = window.appState.orderNum.toString();
-            if (totalRetEl) totalRetEl.innerText = `$${window.appState.balance.toFixed(2)}`;
-            
-            if (mineBalanceEl) mineBalanceEl.innerText = `$${window.appState.balance.toFixed(2)}`;
-            if (mineTodComm) mineTodComm.innerText = `$${window.appState.todayComm.toFixed(2)}`;
-            if (mineTotalComm) mineTotalComm.innerText = `$${window.appState.totalComm.toFixed(2)}`;
-            if (teamBalanceEl) teamBalanceEl.innerText = window.appState.balance.toFixed(2);
-            if (teamCommEl) teamCommEl.innerText = `$${window.appState.totalComm.toFixed(2)}`;
-    }
-    
-    window.scrollTo(0, 0);
-    attachDynamicInteractions();
+  // Render bottom navigation conditionally
+  const hideNavRoutes = ["login", "signup", "recharge", "withdraw"];
+  if (!hideNavRoutes.includes(route)) {
+    htmlContent += bottomNavTemplate(route);
+  }
+
+  document.getElementById("router-view").innerHTML = htmlContent;
+  window.location.hash = route;
+
+  // Resume dashboard values if navigating to order_details, mine, team, or withdraw
+  if (
+    route === "order_details" ||
+    route === "mine" ||
+    route === "team" ||
+    route === "withdraw"
+  ) {
+    const todayCommEl = document.getElementById("dashboard-today-comm");
+    const perOrderEl = document.getElementById("dashboard-comm-per-order");
+    const orderNumEl = document.getElementById("dashboard-order-num");
+    const totalRetEl = document.getElementById("dashboard-balance");
+
+    // For Mine and Team pages
+    const mineBalanceEl = document.getElementById("mine-balance");
+    const mineTodComm = document.getElementById("mine-today-comm");
+    const mineTotalComm = document.getElementById("mine-total-comm");
+    const teamBalanceEl = document.getElementById("team-balance");
+    const teamCommEl = document.getElementById("team-comm");
+    const withdrawBalanceEl = document.getElementById("withdraw-balance");
+
+    if (todayCommEl)
+      todayCommEl.innerText = `$${window.appState.todayComm.toFixed(2)}`;
+    if (perOrderEl)
+      perOrderEl.innerText = `$${window.appState.perOrder.toFixed(2)}`;
+    if (orderNumEl) orderNumEl.innerText = window.appState.orderNum.toString();
+    if (totalRetEl)
+      totalRetEl.innerText = `$${window.appState.balance.toFixed(2)}`;
+
+    if (mineBalanceEl)
+      mineBalanceEl.innerText = `$${window.appState.balance.toFixed(2)}`;
+    if (mineTodComm)
+      mineTodComm.innerText = `$${window.appState.todayComm.toFixed(2)}`;
+    if (mineTotalComm)
+      mineTotalComm.innerText = `$${window.appState.totalComm.toFixed(2)}`;
+    if (teamBalanceEl)
+      teamBalanceEl.innerText = window.appState.balance.toFixed(2);
+    if (teamCommEl)
+      teamCommEl.innerText = `$${window.appState.totalComm.toFixed(2)}`;
+    if (withdrawBalanceEl)
+      withdrawBalanceEl.innerText = `$${window.appState.balance.toFixed(2)}`;
+  }
+
+  window.scrollTo(0, 0);
+  attachDynamicInteractions();
 }
-
 
 function attachDynamicInteractions() {
-    // Recharge button in Mine page
-    const rechargeBtn = document.querySelector('button.editorial-gradient');
-    if (rechargeBtn && window.location.hash === '#mine') {
-        rechargeBtn.onclick = () => navigate('recharge');
-    }
+  // Recharge button in Mine page
+  const rechargeBtn = document.querySelector("button.editorial-gradient");
+  if (rechargeBtn && window.location.hash === "#mine") {
+    rechargeBtn.onclick = () => navigate("recharge");
+  }
 
-    // Copy address button in Recharge page
-    const copyBtn = document.getElementById('copy-address-btn');
-    if (copyBtn) {
-        copyBtn.onclick = () => {
-            const address = document.getElementById('recharge-address').innerText;
-            navigator.clipboard.writeText(address).then(() => {
-                alert('USDT Address copied to clipboard!');
-            });
-        };
-    }
+  // Copy address button in Recharge page
+  const copyBtn = document.getElementById("copy-address-btn");
+  if (copyBtn) {
+    copyBtn.onclick = () => {
+      const address = document.getElementById("recharge-address").innerText;
+      navigator.clipboard.writeText(address).then(() => {
+        alert("USDT Address copied to clipboard!");
+      });
+    };
+  }
 
-    // Generic back buttons (material icons)
-    const backBtns = document.querySelectorAll('span.material-symbols-outlined');
-    backBtns.forEach(btn => {
-        if (btn.innerText === 'arrow_back') {
-            btn.parentElement.style.cursor = 'pointer';
-            btn.parentElement.onclick = (e) => {
-                e.preventDefault();
-                // Special case for recharge back to mine
-                if (window.location.hash === '#recharge') {
-                    navigate('mine');
-                } else if (window.location.hash === '#login' || window.location.hash === '#signup') {
-                    // Do nothing or navigate home if logged in (for now just back)
-                    history.back();
-                } else {
-                    history.back();
-                }
-            };
+  // Generic back buttons (material icons)
+  const backBtns = document.querySelectorAll("span.material-symbols-outlined");
+  backBtns.forEach((btn) => {
+    if (btn.innerText === "arrow_back") {
+      btn.parentElement.style.cursor = "pointer";
+      btn.parentElement.onclick = (e) => {
+        e.preventDefault();
+        // Special case for recharge back to mine
+        if (window.location.hash === "#recharge") {
+          navigate("mine");
+        } else if (
+          window.location.hash === "#login" ||
+          window.location.hash === "#signup"
+        ) {
+          // Do nothing or navigate home if logged in (for now just back)
+          history.back();
+        } else {
+          history.back();
         }
-    });
-
-    const orderCards = document.querySelectorAll('.group.relative.overflow-hidden.bg-gradient-to-br');
-    orderCards.forEach(card => {
-        card.onclick = (e) => {
-            const text = card.innerText.toLowerCase();
-            if (text.includes('restaurant')) {
-                navigate('order_details');
-            } else {
-                alert('No Order to Pick');
-            }
-        };
-    });
-    
-    // Team member cards or buttons
-    const ctas = document.querySelectorAll('button');
-    ctas.forEach(btn => {
-        if (!btn.onclick && !btn.closest('nav')) {
-            btn.addEventListener('click', () => {
-                const text = btn.innerText.trim().toLowerCase();
-                if (text.includes('sign in') || text.includes('sign-in')) {
-                    // Handled by templates/forms
-                } else if (text.includes('withdraw')) {
-                    alert('Opening secure wallet portal...');
-                } else if (text.includes('copy link')) {
-                    alert('Referral URL copied to clipboard!');
-                }
-            });
-        }
-    });
-
-    const startGrabBtn = document.getElementById('start-grab-btn');
-    if (startGrabBtn) {
-        startGrabBtn.onclick = () => {
-            const overlay = document.getElementById('grab-overlay');
-            const countdownUI = document.getElementById('grab-countdown-ui');
-            const resultUI = document.getElementById('grab-result-ui');
-            const timerText = document.getElementById('grab-timer-text');
-            const spinnerCircle = document.getElementById('grab-spinner-circle');
-            
-            overlay.classList.remove('hidden');
-            countdownUI.classList.remove('hidden');
-            resultUI.classList.add('hidden');
-            
-            let timeLeft = 5; 
-            timerText.innerText = timeLeft;
-            spinnerCircle.style.strokeDashoffset = '276';
-            spinnerCircle.style.transition = 'none';
-            // trigger reflow
-            void spinnerCircle.offsetWidth;
-            spinnerCircle.style.transition = `stroke-dashoffset ${timeLeft}s linear`;
-            spinnerCircle.style.strokeDashoffset = '0';
-
-            if (window.grabInterval) clearInterval(window.grabInterval);
-            
-            window.grabInterval = setInterval(() => {
-                timeLeft--;
-                if (timeLeft > 0) {
-                    timerText.innerText = timeLeft;
-                } else {
-                    clearInterval(window.grabInterval);
-                    showGrabResult();
-                }
-            }, 1000);
-        };
+      };
     }
+  });
+
+  const orderCards = document.querySelectorAll(
+    ".group.relative.overflow-hidden.bg-gradient-to-br",
+  );
+  orderCards.forEach((card) => {
+    card.onclick = (e) => {
+      const text = card.innerText.toLowerCase();
+      if (text.includes("restaurant")) {
+        navigate("order_details");
+      } else {
+        alert("No Order to Pick");
+      }
+    };
+  });
+
+  // Team member cards or buttons
+  const ctas = document.querySelectorAll("button");
+  ctas.forEach((btn) => {
+    if (!btn.onclick && !btn.closest("nav")) {
+      btn.addEventListener("click", () => {
+        const text = btn.innerText.trim().toLowerCase();
+        if (text.includes("sign in") || text.includes("sign-in")) {
+          // Handled by templates/forms
+        } else if (text.includes("withdraw")) {
+          navigate("withdraw");
+        } else if (text.includes("copy link")) {
+          alert("Referral URL copied to clipboard!");
+        }
+      });
+    }
+  });
+
+  // Withdraw Page Actions
+  const withdrawSubmitBtn = document.getElementById("withdraw-submit-btn");
+  if (withdrawSubmitBtn) {
+    withdrawSubmitBtn.onclick = () => {
+      document.getElementById("success-modal").classList.remove("hidden");
+      setTimeout(() => {
+        navigate("mine");
+      }, 2000);
+    };
+  }
+
+  const modalRedirectBtn = document.getElementById("modal-redirect-btn");
+  if (modalRedirectBtn) {
+    modalRedirectBtn.onclick = () => navigate("mine");
+  }
+
+  const withdrawBackBtn = document.getElementById("withdraw-back-btn");
+  if (withdrawBackBtn) {
+    withdrawBackBtn.onclick = () => navigate("mine");
+  }
+
+  const startGrabBtn = document.getElementById("start-grab-btn");
+  if (startGrabBtn) {
+    startGrabBtn.onclick = () => {
+      const overlay = document.getElementById("grab-overlay");
+      const countdownUI = document.getElementById("grab-countdown-ui");
+      const resultUI = document.getElementById("grab-result-ui");
+      const timerText = document.getElementById("grab-timer-text");
+      const spinnerCircle = document.getElementById("grab-spinner-circle");
+
+      overlay.classList.remove("hidden");
+      countdownUI.classList.remove("hidden");
+      resultUI.classList.add("hidden");
+
+      let timeLeft = 5;
+      timerText.innerText = timeLeft;
+      spinnerCircle.style.strokeDashoffset = "276";
+      spinnerCircle.style.transition = "none";
+      // trigger reflow
+      void spinnerCircle.offsetWidth;
+      spinnerCircle.style.transition = `stroke-dashoffset ${timeLeft}s linear`;
+      spinnerCircle.style.strokeDashoffset = "0";
+
+      if (window.grabInterval) clearInterval(window.grabInterval);
+
+      window.grabInterval = setInterval(() => {
+        timeLeft--;
+        if (timeLeft > 0) {
+          timerText.innerText = timeLeft;
+        } else {
+          clearInterval(window.grabInterval);
+          showGrabResult();
+        }
+      }, 1000);
+    };
+  }
 }
 
-
-// Loading Data 
-async function loadData(){
-    try {
-        const response = await fetch('restaurants.json');
-        const data = await response.json();
-        // console.log(data);
-        return data;
-    } catch (error) {
-        console.error('Error loading data:', error);
-        return [];
-    }
+// Loading Data
+async function loadData() {
+  try {
+    const response = await fetch("restaurants.json");
+    const data = await response.json();
+    // console.log(data);
+    return data;
+  } catch (error) {
+    console.error("Error loading data:", error);
+    return [];
+  }
 }
-loadData().then(data => {
-    const restaurant = data;
-    // console.log(restaurant); // ✅ actual array
+loadData().then((data) => {
+  const restaurant = data;
+  // console.log(restaurant); // ✅ actual array
 });
 
 const restaurants = [
-    { name: "Grand Bistro & Lounge", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDM64i1QoaDkR3dbuDZkbmTXmTRNKZkcNvhZyS9JtK7j9MVTKj842Z0Kc5oocYb4i9foEtq4m4Rh8FSR5LNOaOZDIA2zPNPFozhzMKwVpLzJ27y6FLrxrKI9OEBIsMI-AAVES5rJzzii4peen2hzQVNthd_RwtYst3lPzAWJsLFF0wswjnfx74RHQ8NEsufbGJZZ_zql1IveqbxRCN2kQScC-irP_X7Cs6EvisyqwpEUumjM5vT0K4fdom8tmGQYyejbFrSSKwyme2-" },
-    { name: "BAO Modern Chinese Cuisine", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBc7G7ajRVC6TP67GaBbRQ3J-wzl3ZUFzW-Tgxjke4nfWkozLhPHI-qD4CBXHBPtrwiYCZKac5ffnRC2ZEygdWD-m83uVNEPgnnznu531I2xMEw4wFWwOhqoe2PNZYQs9964Cn1oAkeVzrPe5xHTvbBqjZrRrogvpeBCaqblMq4IECibtgz9J_cSSEf6PPMb1Zcrrfww4KRp6VyhBZVEttbG9Ge8eqvdWR4BR5ua7R7wB_wriN14RdgLgmYjAA1DU1tjpwGlNCg5Xwq" },
-    { name: "Hishnik Steaks & Burgers", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCsiKXp2cg4Th2WSmCYTg2bMUmFLnwmYkgtvOXof8hMnmT2Impd7-fEjHbrF9CW3PX50_S9kUaPUS0wHfVeLL2ePJ6O9fpgvDMDNptzZA-i4FCvshY1A9u8lBpO0dzDuMZQVCM9qzENuAWSu_UNztyCm-9rUJ3bn7v6P0lNhroGsu0BCwaVLNASPSxNq9kQNU08RnQ5T86RzSjsDLus8glhZnCp03kJBEU5Ll2jJwgRfXvDTYv8xb0ZVheGY_fZtSmxlRHvsP0DLwLE" },
+  {
+    name: "Grand Bistro & Lounge",
+    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDM64i1QoaDkR3dbuDZkbmTXmTRNKZkcNvhZyS9JtK7j9MVTKj842Z0Kc5oocYb4i9foEtq4m4Rh8FSR5LNOaOZDIA2zPNPFozhzMKwVpLzJ27y6FLrxrKI9OEBIsMI-AAVES5rJzzii4peen2hzQVNthd_RwtYst3lPzAWJsLFF0wswjnfx74RHQ8NEsufbGJZZ_zql1IveqbxRCN2kQScC-irP_X7Cs6EvisyqwpEUumjM5vT0K4fdom8tmGQYyejbFrSSKwyme2-",
+  },
+  {
+    name: "BAO Modern Chinese Cuisine",
+    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBc7G7ajRVC6TP67GaBbRQ3J-wzl3ZUFzW-Tgxjke4nfWkozLhPHI-qD4CBXHBPtrwiYCZKac5ffnRC2ZEygdWD-m83uVNEPgnnznu531I2xMEw4wFWwOhqoe2PNZYQs9964Cn1oAkeVzrPe5xHTvbBqjZrRrogvpeBCaqblMq4IECibtgz9J_cSSEf6PPMb1Zcrrfww4KRp6VyhBZVEttbG9Ge8eqvdWR4BR5ua7R7wB_wriN14RdgLgmYjAA1DU1tjpwGlNCg5Xwq",
+  },
+  {
+    name: "Hishnik Steaks & Burgers",
+    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCsiKXp2cg4Th2WSmCYTg2bMUmFLnwmYkgtvOXof8hMnmT2Impd7-fEjHbrF9CW3PX50_S9kUaPUS0wHfVeLL2ePJ6O9fpgvDMDNptzZA-i4FCvshY1A9u8lBpO0dzDuMZQVCM9qzENuAWSu_UNztyCm-9rUJ3bn7v6P0lNhroGsu0BCwaVLNASPSxNq9kQNU08RnQ5T86RzSjsDLus8glhZnCp03kJBEU5Ll2jJwgRfXvDTYv8xb0ZVheGY_fZtSmxlRHvsP0DLwLE",
+  },
 ];
 
 function showGrabResult() {
-    const countdownUI = document.getElementById('grab-countdown-ui');
-    const resultUI = document.getElementById('grab-result-ui');
-    countdownUI.classList.add('hidden');
-    resultUI.classList.remove('hidden');
+  const countdownUI = document.getElementById("grab-countdown-ui");
+  const resultUI = document.getElementById("grab-result-ui");
+  countdownUI.classList.add("hidden");
+  resultUI.classList.remove("hidden");
 
-    const rest = restaurants[Math.floor(Math.random() * restaurants.length)];
-    const amount = (Math.random() * (150 - 50) + 50);
-    const commission = amount * (Math.random() * (0.007 - 0.004) + 0.004); // 0.3% - 0.4%
+  const rest = restaurants[Math.floor(Math.random() * restaurants.length)];
+  const amount = Math.random() * (150 - 50) + 50;
+  const commission = amount * (Math.random() * (0.007 - 0.004) + 0.004); // 0.3% - 0.4%
 
-    document.getElementById('grab-result-img').src = rest.img;
-    document.getElementById('grab-result-title').innerText = rest.name;
-    document.getElementById('grab-result-amount').innerText = `$${amount.toFixed(2)}`;
-    document.getElementById('grab-result-comm').innerText = `$${commission.toFixed(2)}`;
+  document.getElementById("grab-result-img").src = rest.img;
+  document.getElementById("grab-result-title").innerText = rest.name;
+  document.getElementById("grab-result-amount").innerText =
+    `$${amount.toFixed(2)}`;
+  document.getElementById("grab-result-comm").innerText =
+    `$${commission.toFixed(2)}`;
 
-    const completeBtn = document.getElementById('grab-complete-btn');
-    completeBtn.onclick = () => {
-        document.getElementById('grab-overlay').classList.add('hidden');
-        if (window.appState) {
-            window.appState.todayComm += commission;
-            window.appState.orderNum += 1;
-            window.appState.perOrder = window.appState.todayComm / window.appState.orderNum;
-            window.appState.balance += commission; // Update balance with commission
-            window.appState.totalComm += commission;
-            
-            const todayCommEl = document.getElementById('dashboard-today-comm');
-            const perOrderEl = document.getElementById('dashboard-comm-per-order');
-            const orderNumEl = document.getElementById('dashboard-order-num');
-            const totalRetEl = document.getElementById('dashboard-balance');
-            const mineBalanceEl = document.getElementById('mine-balance');
-            const mineTodComm = document.getElementById('mine-today-comm');
-            const mineTotalComm = document.getElementById('mine-total-comm');
-            const teamBalanceEl = document.getElementById('team-balance');
-            const teamCommEl = document.getElementById('team-comm');
-            
-            if (todayCommEl) todayCommEl.innerText = `$${window.appState.todayComm.toFixed(2)}`;
-            if (perOrderEl) perOrderEl.innerText = `$${window.appState.perOrder.toFixed(2)}`;
-            if (orderNumEl) orderNumEl.innerText = window.appState.orderNum.toString();
-            if (totalRetEl) totalRetEl.innerText = `$${window.appState.balance.toFixed(2)}`;
-            
-            if (mineBalanceEl) mineBalanceEl.innerText = `$${window.appState.balance.toFixed(2)}`;
-            if (mineTodComm) mineTodComm.innerText = `$${window.appState.todayComm.toFixed(2)}`;
-            if (mineTotalComm) mineTotalComm.innerText = `$${window.appState.totalComm.toFixed(2)}`;
-            if (teamBalanceEl) teamBalanceEl.innerText = window.appState.balance.toFixed(2);
-            if (teamCommEl) teamCommEl.innerText = `$${window.appState.totalComm.toFixed(2)}`;
-        }
-    };
+  const completeBtn = document.getElementById("grab-complete-btn");
+  completeBtn.onclick = () => {
+    document.getElementById("grab-overlay").classList.add("hidden");
+    if (window.appState) {
+      window.appState.todayComm += commission;
+      window.appState.orderNum += 1;
+      window.appState.perOrder =
+        window.appState.todayComm / window.appState.orderNum;
+      window.appState.balance += commission; // Update balance with commission
+      window.appState.totalComm += commission;
+
+      const todayCommEl = document.getElementById("dashboard-today-comm");
+      const perOrderEl = document.getElementById("dashboard-comm-per-order");
+      const orderNumEl = document.getElementById("dashboard-order-num");
+      const totalRetEl = document.getElementById("dashboard-balance");
+      const mineBalanceEl = document.getElementById("mine-balance");
+      const mineTodComm = document.getElementById("mine-today-comm");
+      const mineTotalComm = document.getElementById("mine-total-comm");
+      const teamBalanceEl = document.getElementById("team-balance");
+      const teamCommEl = document.getElementById("team-comm");
+
+      if (todayCommEl)
+        todayCommEl.innerText = `$${window.appState.todayComm.toFixed(2)}`;
+      if (perOrderEl)
+        perOrderEl.innerText = `$${window.appState.perOrder.toFixed(2)}`;
+      if (orderNumEl)
+        orderNumEl.innerText = window.appState.orderNum.toString();
+      if (totalRetEl)
+        totalRetEl.innerText = `$${window.appState.balance.toFixed(2)}`;
+
+      if (mineBalanceEl)
+        mineBalanceEl.innerText = `$${window.appState.balance.toFixed(2)}`;
+      if (mineTodComm)
+        mineTodComm.innerText = `$${window.appState.todayComm.toFixed(2)}`;
+      if (mineTotalComm)
+        mineTotalComm.innerText = `$${window.appState.totalComm.toFixed(2)}`;
+      if (teamBalanceEl)
+        teamBalanceEl.innerText = window.appState.balance.toFixed(2);
+      if (teamCommEl)
+        teamCommEl.innerText = `$${window.appState.totalComm.toFixed(2)}`;
+    }
+  };
 }
 
-window.addEventListener('hashchange', () => {
-    const route = window.location.hash.replace('#', '') || 'home';
-    navigate(route);
+window.addEventListener("hashchange", () => {
+  const route = window.location.hash.replace("#", "") || "home";
+  navigate(route);
 });
 
 // Initial load
 document.addEventListener("DOMContentLoaded", () => {
-    const initialRoute = window.location.hash.replace('#', '') || 'login';
-    navigate(initialRoute);
+  const initialRoute = window.location.hash.replace("#", "") || "login";
+  navigate(initialRoute);
 });
