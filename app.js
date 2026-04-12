@@ -402,14 +402,14 @@ const MINE_TEMPLATE = `
       <section class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm space-y-6">
         <div class="flex flex-col items-center">
           <span class="text-secondary text-xs font-label tracking-widest uppercase mb-1">Available Balance</span>
-          <span id="mine-balance" class="text-4xl font-extrabold tracking-tighter text-on-surface">$244.79</span>
+          <span id="mine-balance" class="text-4xl font-extrabold tracking-tighter text-on-surface">$00.00</span>
         </div>
         <div class="grid grid-cols-2 gap-4">
           <button class="editorial-gradient text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-all">
             <span class="material-symbols-outlined text-sm">add_circle</span>
             Recharge
           </button>
-          <button class="bg-surface-container-high text-on-surface font-bold py-4 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-all">
+          <button id="withdrawBtn" class="bg-surface-container-high text-on-surface font-bold py-4 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-all">
             <span class="material-symbols-outlined text-sm">account_balance_wallet</span>
             Withdraw
           </button>
@@ -1121,6 +1121,11 @@ function attachDynamicInteractions() {
       });
     }
   });
+
+  const withdrawBtn = document.getElementById("withdraw-btn");
+  if (withdrawBtn && window.location.hash === "#mine") {
+    withdrawBtn.onclick = () => navigate("withdraw");
+  }
 
   // Withdraw Page Actions
   const withdrawSubmitBtn = document.getElementById("withdraw-submit-btn");
