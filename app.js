@@ -1122,7 +1122,7 @@ function attachDynamicInteractions() {
     }
   });
 
-  const withdrawBtn = document.getElementById("withdraw-btn");
+  const withdrawBtn = document.getElementById("withdrawBtn");
   if (withdrawBtn && window.location.hash === "#mine") {
     withdrawBtn.onclick = () => navigate("withdraw");
   }
